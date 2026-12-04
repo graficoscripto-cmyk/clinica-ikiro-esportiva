@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Clínica IKIRO Esportiva | Massoterapia na Vila Norma, São Paulo</title>
-<meta name="description" content="Massoterapia, massagem desportiva e terapias manuais na Av. São Miguel, 7920, Vila Norma. Agende pelo WhatsApp.">
+<meta name="description" content="Massoterapia, massagem desportiva e terapias manuais na Av. São Miguel, 7920, Vila Norma. Toque onde sente desconforto e agende pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Clínica IKIRO Esportiva">
 <meta property="og:description" content="Massoterapia e terapias manuais na Zona Leste de São Paulo.">
@@ -16,210 +16,190 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b09">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="fonts/marcellus.woff2" crossorigin>
 <link rel="preload" as="image" href="img/fachada.webp">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--preto:#0c0b09;--carvao:#191712;--ouro:#d4a62a;--luz:#f0cd6a;--areia:#efe3c4;--creme:#f7efda;--mata:#10372e;--violeta:#201a52}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font:400 16.5px/1.65 Manrope,system-ui,sans-serif;background:var(--preto);color:var(--creme);overflow-x:hidden}
-h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.16}
-h2{font-size:clamp(29px,8vw,48px);margin-bottom:12px}
-img{max-width:100%;display:block}a{color:inherit}
-section{padding:72px 24px;scroll-margin-top:60px}
-.wrap{max-width:1100px;margin:auto}
-.tag{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--luz);margin-bottom:10px}
-header{position:fixed;inset:10px 10px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:60px;background:rgba(12,11,9,.9);border:1px solid rgba(212,166,42,.4);transition:transform .35s}
-header.off{transform:translateY(-150%)}
-.brand{display:flex;align-items:center;min-height:44px;min-width:44px}.brand img{width:46px;height:46px}
-nav{display:none}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;text-decoration:none;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 24px;border-radius:50px;border:0;background:linear-gradient(135deg,#f6df8e,#d4a62a 60%,#b8860f);color:#171204;font:800 15.5px Manrope,sans-serif;text-decoration:none;cursor:pointer}
-header .btn{min-height:44px;padding:0 20px}
-.hero{display:flex;flex-direction:column;min-height:100svh}
-.hero .foto{position:relative;height:50svh;min-height:300px;overflow:hidden}
-.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;animation:in 1.2s ease both}
-.hero .foto:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--preto))}
-@keyframes in{from{opacity:.3;transform:scale(1.07)}to{opacity:1;transform:none}}
-.hero .txt{padding:10px 24px 92px}
-.selo{display:inline-block;border:1px solid var(--ouro);padding:6px 9px;font-weight:800;font-size:clamp(11px,3.3vw,13.5px);margin-bottom:14px}
-.hero h1{font-size:clamp(32px,9.2vw,60px);margin-bottom:8px}
-.hero p{margin-bottom:20px;color:var(--areia)}
-.mapa{background:radial-gradient(90% 60% at 50% 40%,#2a2310,var(--carvao) 75%)}
-.corpo{margin-top:30px;display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:stretch;max-width:620px}
-.corpo svg{width:90px;height:100%}
-.v{fill:var(--ouro);transform:translateX(var(--d));opacity:.35;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s,fill .3s;transition-delay:var(--t)}
-.alinhada .v{transform:none;opacity:1}
-.v.ativa{fill:#fff1b8}
-.zonas{display:grid;gap:12px;grid-template-rows:repeat(4,1fr)}
-.zona{min-height:92px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,166,42,.35);background:rgba(12,11,9,.55);color:var(--creme);font:inherit;cursor:pointer}
-.zona b{display:block;font:400 20px Marcellus,serif;color:var(--luz)}
-.zona span{font-size:14.5px;line-height:1.45;display:block}
-.zona[aria-pressed=true]{border-color:var(--luz);background:#352a0b;box-shadow:0 0 24px rgba(212,166,42,.3)}
-.mapa .btn{margin-top:24px}
-.tec{background:var(--areia);color:#1b1606}.tec .tag,.voz .tag,.onde .tag{color:#7a5806}
-.grupos{display:grid;gap:26px;margin-top:26px}
-.grupos h3{font-size:23px;margin-bottom:12px;border-bottom:2px solid var(--ouro);padding-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chips span{background:#1b1606;color:var(--creme);padding:9px 14px;border-radius:40px;font-size:14.5px}
-.espaco{background:linear-gradient(170deg,var(--violeta),#0d0b25 60%,var(--preto))}
-.fotos{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
-figure{position:relative;aspect-ratio:4/4.6;border-radius:22px;overflow:hidden}
-figure img{width:100%;height:100%;object-fit:cover}
-figcaption{position:absolute;inset:auto 0 0;padding:46px 20px 15px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-weight:800;text-shadow:0 2px 10px #000}
-.voz{background:var(--creme);color:#1b1606}
-.cards{display:grid;gap:14px;margin-top:24px}
-blockquote{padding:20px;background:#fffaec;border-left:4px solid var(--ouro);border-radius:0 18px 18px 0;box-shadow:0 10px 26px rgba(80,60,0,.1)}
-blockquote cite{display:block;margin-top:10px;font-style:normal;font-weight:800;font-size:13.5px;color:#7a5806}
-.mais{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:800}
-.monte{background:linear-gradient(165deg,var(--mata),#071b16)}
-form{margin-top:24px;max-width:720px;display:grid;gap:20px;background:var(--carvao);border:1px solid rgba(212,166,42,.4);padding:22px;border-radius:26px}
-fieldset{border:0;min-width:0}legend,.rot{display:block;font-weight:800;margin-bottom:10px}
-.op{display:flex;flex-wrap:wrap;gap:8px}
-.op input{position:absolute;opacity:0;pointer-events:none}
-.op span{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:1.5px solid #6e5a1f;border-radius:40px;font-size:14.5px;cursor:pointer}
-.op input:checked+span{background:var(--ouro);color:#171204;border-color:var(--ouro);font-weight:800}
-.op input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-select,input[type=date]{width:100%;min-width:0;min-height:48px;padding:0 12px;border-radius:14px;border:1.5px solid #6e5a1f;background:var(--preto);color:var(--creme);font:inherit;color-scheme:dark}
-form .btn{width:100%}
-.onde{background:var(--areia);color:#1b1606}.onde .btn{margin:20px 10px 0 0}
-footer{padding:46px 24px 104px;text-align:center}
-footer img{width:120px;margin:0 auto 14px}
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.wa svg{width:30px;height:30px;fill:#fff}
-@media(min-width:860px){
-nav{display:flex}section{padding:104px 40px}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:max(640px,100svh)}
-.hero .foto{order:2;height:100%}.hero .foto:after{display:none}.hero .foto img{object-position:30% 50%}
-.hero .txt{align-self:center;padding:110px 5vw 60px}
-.grupos{grid-template-columns:repeat(3,1fr)}
-.fotos{grid-template-columns:repeat(3,1fr)}
-.cards{grid-template-columns:1fr 1fr}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<header>
-<a class="brand" href="#topo" aria-label="Clínica IKIRO, início"><img src="img/logo.svg" alt="IKIRO" width="46" height="46"></a>
-<nav><a href="#tecnicas">Técnicas</a><a href="#espaco">O espaço</a><a href="#onde">Onde fica</a></nav>
-<a class="btn" href="#monte">Reservar</a>
-</header>
-<main id="topo">
-<div class="hero">
-<div class="foto"><img src="img/fachada.webp" alt="Fachada iluminada da Clínica IKIRO, número 7920" width="1080" height="1080" fetchpriority="high"></div>
-<div class="txt">
-<div class="selo">★ 5,0 no Google · 326 Avaliações Reais</div>
-<h1>Cuide do corpo que te move</h1>
-<p>Massoterapia e terapias manuais na Vila Norma.</p>
-<a class="btn" href="#monte">Monte sua sessão</a>
-</div>
-</div>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
 
-<section class="mapa" id="mapa">
-<div class="wrap">
-<p class="tag">Do pescoço à lombar</p>
-<h2>Onde pede atenção?</h2>
-<p>Toque na região e leve para o seu agendamento.</p>
-<div class="corpo" id="corpo">
-<svg id="coluna" viewBox="0 0 90 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-<div class="zonas">
-<button type="button" class="zona" data-z="Pescoço" aria-pressed="false"><b>Pescoço</b><span>Tensão de telas e rotina.</span></button>
-<button type="button" class="zona" data-z="Ombros e costas" aria-pressed="false"><b>Ombros e costas</b><span>Peso do dia ou do treino.</span></button>
-<button type="button" class="zona" data-z="Lombar" aria-pressed="false"><b>Lombar</b><span>Para quem passa horas na mesma posição.</span></button>
-<button type="button" class="zona" data-z="Quadril e pernas" aria-pressed="false"><b>Quadril e pernas</b><span>Cuidado para quem se movimenta.</span></button>
-</div>
-</div>
-<a class="btn" href="#monte">Continuar agendamento</a>
-</div>
+<header class="topo" id="topo-barra">
+  <a class="brand" href="#topo" aria-label="Clínica IKIRO, início"><img src="img/logo.svg" alt="IKIRO" width="46" height="46"></a>
+  <nav aria-label="Seções"><a href="#corpo">Onde dói</a><a href="#espaco">O espaço</a><a href="#onde">Onde fica</a></nav>
+  <a class="btn btn-mini" href="#monte">Agendar</a>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-foto">
+    <img src="img/fachada.webp" alt="Fachada iluminada da Clínica IKIRO, número 7920" width="1080" height="1080" fetchpriority="high">
+  </div>
+  <div class="hero-txt">
+    <p class="selo">★ 5,0 no Google · 326 Avaliações Reais</p>
+    <h1>Cuide do corpo que te move</h1>
+    <p class="sub">Massoterapia e terapias manuais na Vila Norma.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#corpo">Onde sinto desconforto</a>
+      <a class="btn btn-linha" href="#monte">Monte sua sessão</a>
+    </div>
+  </div>
+</section>
+
+<section class="corpo" id="corpo">
+  <div class="wrap">
+    <div class="titulo rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">Do pescoço aos pés</p>
+      <h2>Onde pede atenção?</h2>
+      <p>Toque no ponto e veja o que indicamos.</p>
+    </div>
+    <div class="palco-wrap">
+      <div class="figura-col">
+        <div class="seg rv" role="group" aria-label="Lado do corpo">
+          <button type="button" data-vista="f" aria-pressed="true">Frente</button>
+          <button type="button" data-vista="b" aria-pressed="false">Costas</button>
+        </div>
+        <p class="dica rv">Toque em um ponto dourado. A indicação final é feita na avaliação com a equipe.</p>
+        <div class="figura rv" id="figura"></div>
+      </div>
+      <aside class="painel" id="painel" aria-live="polite">
+        <div class="painel-in" id="painel-in">
+          <p class="p-tag">Seu corpo</p>
+          <h3>Escolha um ponto</h3>
+          <p class="p-txt">Toque em um ponto dourado.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
 </section>
 
 <section class="tec" id="tecnicas">
-<div class="wrap">
-<p class="tag">Técnicas</p>
-<h2>Há mais de 10 anos em São Paulo</h2>
-<div class="grupos">
-<div><h3>Esporte e movimento</h3><div class="chips"><span>Massagem desportiva</span><span>Liberação miofascial</span><span>Massagem terapêutica</span><span>Quiropraxia japonesa (Seitai)</span><span>Ventosaterapia</span><span>Acupuntura</span></div></div>
-<div><h3>Relaxamento</h3><div class="chips"><span>Massagem relaxante</span><span>Shiatsu</span><span>Pedras quentes</span><span>Velas quentes</span><span>Reflexologia</span><span>Massagem capilar</span></div></div>
-<div><h3>Estética</h3><div class="chips"><span>Drenagem linfática</span><span>Massagem modeladora</span><span>Lipo HD manual</span><span>Massagem facial</span></div></div>
-</div>
-</div>
+  <div class="wrap">
+    <div class="titulo rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">Técnicas</p>
+      <h2>Mais de 10 anos de mãos em São Paulo</h2>
+    </div>
+    <div class="grupos">
+      <article class="grupo rv">
+        <h3>Esporte e movimento</h3>
+        <ul class="chips"><li>Massagem desportiva</li><li>Liberação miofascial</li><li>Massagem terapêutica</li><li>Quiropraxia japonesa (Seitai)</li><li>Ventosaterapia</li><li>Acupuntura</li></ul>
+      </article>
+      <article class="grupo rv">
+        <h3>Relaxamento</h3>
+        <ul class="chips"><li>Massagem relaxante</li><li>Shiatsu</li><li>Pedras quentes</li><li>Velas quentes</li><li>Reflexologia</li><li>Massagem capilar</li></ul>
+      </article>
+      <article class="grupo rv">
+        <h3>Estética</h3>
+        <ul class="chips"><li>Drenagem linfática</li><li>Massagem modeladora</li><li>Lipo HD manual</li><li>Massagem facial</li></ul>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section class="espaco" id="espaco">
-<div class="wrap">
-<p class="tag">O espaço</p>
-<h2>Conheça antes de chegar</h2>
-<p>Salas individuais, atendimento de casais e estacionamento no local.</p>
-<div class="fotos">
-<figure><img src="img/recepcao.webp" alt="Recepção da Clínica IKIRO com balcão preto e iluminação dourada" loading="lazy" width="900" height="1350"><figcaption>Recepção</figcaption></figure>
-<figure><img src="img/sala-verde.webp" alt="Sala com duas macas e iluminação verde e azul" loading="lazy" width="1080" height="1080"><figcaption>Sala para dois</figcaption></figure>
-<figure><img src="img/sala-individual.webp" alt="Sala individual com maca e iluminação lilás" loading="lazy" width="810" height="1440"><figcaption>Sala individual</figcaption></figure>
-<figure><img src="img/espera.webp" alt="Corredor de espera com poltronas pretas e quadros dourados" loading="lazy" width="900" height="1200"><figcaption>Espera</figcaption></figure>
-<figure><img src="img/sala-azul.webp" alt="Sala de atendimento com maca e luz azul" loading="lazy" width="810" height="1440"><figcaption>Atendimento</figcaption></figure>
-<figure><img src="img/sala-lilas.webp" alt="Sala de atendimento preparada com maca e luz violeta" loading="lazy" width="810" height="1440"><figcaption>Ambiente de cuidado</figcaption></figure>
-</div>
-</div>
+  <div class="wrap">
+    <div class="titulo rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">O espaço</p>
+      <h2>Conheça antes de chegar</h2>
+      <p>Salas individuais, atendimento de casais e estacionamento no local.</p>
+    </div>
+  </div>
+  <div class="galeria" id="galeria" tabindex="0" aria-label="Fotos do espaço, deslize para o lado">
+    <figure><img src="img/recepcao.webp" alt="Recepção com balcão preto e iluminação dourada" loading="lazy" width="900" height="1350"><figcaption>Recepção</figcaption></figure>
+    <figure><img src="img/sala-verde.webp" alt="Sala com duas macas e iluminação verde e azul" loading="lazy" width="1080" height="1080"><figcaption>Sala para dois</figcaption></figure>
+    <figure><img src="img/sala-individual.webp" alt="Sala individual com maca e iluminação lilás" loading="lazy" width="810" height="1440"><figcaption>Sala individual</figcaption></figure>
+    <figure><img src="img/corredor.webp" alt="Corredor com poltronas pretas e quadros dourados" loading="lazy" width="900" height="1200"><figcaption>Espera</figcaption></figure>
+    <figure><img src="img/sala-azul.webp" alt="Sala de atendimento com maca e luz azul" loading="lazy" width="900" height="1200"><figcaption>Luz azul</figcaption></figure>
+    <figure><img src="img/estar.webp" alt="Cantinho com TV, aparador preto e decoração" loading="lazy" width="900" height="1200"><figcaption>Cantinho de descanso</figcaption></figure>
+    <figure><img src="img/sala-lilas.webp" alt="Sala preparada com macas e luz violeta" loading="lazy" width="810" height="1440"><figcaption>Ambiente de cuidado</figcaption></figure>
+    <figure><img src="img/espera.webp" alt="Poltronas verdes na área de espera" loading="lazy" width="800" height="1422"><figcaption>Poltronas</figcaption></figure>
+    <figure><img src="img/estacionamento.webp" alt="Estacionamento coberto com vagas marcadas" loading="lazy" width="1200" height="836"><figcaption>Estacionamento</figcaption></figure>
+  </div>
 </section>
 
-<section class="voz">
-<div class="wrap">
-<p class="tag">Avaliações no Google</p>
-<h2>Palavra de quem foi</h2>
-<div class="cards">
-<blockquote>“A terapeuta Val foi muito cuidadosa e profissional. Saí renovada e com as energias recarregadas.”<cite>maria carolina ★★★★★</cite></blockquote>
-<blockquote>“Foi uma experiência incrível, a Val e o José tem mãos de fada”<cite>Raquel Gomesuj ★★★★★</cite></blockquote>
-<blockquote>“Ótima experiência! O Álvaro é um excelente profissional.”<cite>Leonardo Ottoni ★★★★★</cite></blockquote>
-<blockquote>“Atendimento excelente!!! Ambiente, localidade.”<cite>Levy Gomes ★★★★★</cite></blockquote>
-</div>
-<a class="mais" href="https://www.google.com/maps/search/?api=1&query=Massoterapia+Cl%C3%ADnica+IKIRO+Zona+Leste" target="_blank" rel="noopener">Ver todas no Google Maps →</a>
-</div>
+<section class="equipe" id="equipe">
+  <div class="wrap equipe-in">
+    <figure class="equipe-foto rv"><img src="img/equipe.webp" alt="Equipe da Clínica IKIRO uniformizada, de braços cruzados" loading="lazy" width="960" height="1172"></figure>
+    <div class="equipe-txt rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">Equipe</p>
+      <h2>Mãos que acolhem</h2>
+      <p>Uma equipe, o mesmo cuidado em cada sessão.</p>
+      <a class="btn btn-ouro" href="#monte">Quero agendar</a>
+    </div>
+  </div>
+</section>
+
+<section class="voz" id="avaliacoes">
+  <div class="wrap">
+    <div class="titulo rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">Avaliações no Google</p>
+      <h2>Palavra de quem foi</h2>
+      <p class="nota"><b>5,0</b><span class="estrelas" aria-hidden="true">★★★★★</span><span>326 avaliações</span></p>
+    </div>
+  </div>
+  <div class="cartas" id="cartas" tabindex="0" aria-label="Avaliações, deslize para o lado">
+    <blockquote><p>“A terapeuta Val foi muito cuidadosa e profissional. Saí renovada e com as energias recarregadas.”</p><cite>maria carolina<span aria-label="5 estrelas">★★★★★</span></cite></blockquote>
+    <blockquote><p>“Foi uma experiência incrível, a Val e o José tem mãos de fada.”</p><cite>Raquel Gomesuj<span aria-label="5 estrelas">★★★★★</span></cite></blockquote>
+    <blockquote><p>“Ótima experiência! O Álvaro é um excelente profissional.”</p><cite>Leonardo Ottoni<span aria-label="5 estrelas">★★★★★</span></cite></blockquote>
+    <blockquote><p>“Atendimento excelente!!! Ambiente, localidade.”</p><cite>Levy Gomes<span aria-label="5 estrelas">★★★★★</span></cite></blockquote>
+    <blockquote><p>“Não foi minha primeira sessão com a equipe da Ikiro.”</p><cite>Eliton Benavides<span aria-label="5 estrelas">★★★★★</span></cite></blockquote>
+  </div>
+  <div class="wrap"><a class="mais" href="https://www.google.com/maps/search/?api=1&amp;query=Massoterapia+Cl%C3%ADnica+IKIRO+Zona+Leste" target="_blank" rel="noopener">Ver todas no Google Maps<span aria-hidden="true"> →</span></a></div>
 </section>
 
 <section class="monte" id="monte">
-<div class="wrap">
-<h2>Monte sua sessão</h2>
-<p>Escolha e envie pelo WhatsApp.</p>
-<form id="form">
-<label><span class="rot">Técnica</span><select name="tec"><option>Quero uma indicação</option><option>Massagem desportiva</option><option>Liberação miofascial</option><option>Massagem terapêutica</option><option>Massagem relaxante</option><option>Quiropraxia japonesa (Seitai)</option><option>Acupuntura</option><option>Ventosaterapia</option><option>Shiatsu</option><option>Pedras quentes</option><option>Reflexologia</option><option>Drenagem linfática</option><option>Massagem modeladora</option><option>Lipo HD manual</option><option>Massagem facial</option></select></label>
-<label><span class="rot">Região em foco</span><select name="zona" id="zona"><option>Corpo todo</option><option>Pescoço</option><option>Ombros e costas</option><option>Lombar</option><option>Quadril e pernas</option></select></label>
-<fieldset><legend>Quem vem?</legend><div class="op"><label><input type="radio" name="quem" value="Só eu" checked><span>Só eu</span></label><label><input type="radio" name="quem" value="Casal"><span>Casal</span></label><label><input type="radio" name="quem" value="Dupla de amigos"><span>Dupla</span></label><label><input type="radio" name="quem" value="Família"><span>Família</span></label></div></fieldset>
-<fieldset><legend>Período</legend><div class="op"><label><input type="radio" name="per" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="per" value="Tarde" checked><span>Tarde</span></label><label><input type="radio" name="per" value="Noite"><span>Noite</span></label></div></fieldset>
-<label><span class="rot">Data desejada (opcional)</span><input type="date" name="data" id="data"></label>
-<button class="btn" type="submit">Enviar no WhatsApp</button>
-</form>
-</div>
+  <div class="wrap monte-in">
+    <div class="titulo rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <h2>Monte sua sessão</h2>
+      <p>Escolha e envie pelo WhatsApp.</p>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <label><span class="rot">Técnica</span><select name="tec" id="tec"></select></label>
+      <label><span class="rot">Região em foco</span><select name="zona" id="zona"></select></label>
+      <fieldset><legend>Quem vem?</legend><div class="op"><label><input type="radio" name="quem" value="Só eu" checked><span>Só eu</span></label><label><input type="radio" name="quem" value="Casal"><span>Casal</span></label><label><input type="radio" name="quem" value="Dupla de amigos"><span>Dupla</span></label><label><input type="radio" name="quem" value="Família"><span>Família</span></label></div></fieldset>
+      <fieldset><legend>Período</legend><div class="op"><label><input type="radio" name="per" value="Manhã"><span>Manhã</span></label><label><input type="radio" name="per" value="Tarde" checked><span>Tarde</span></label><label><input type="radio" name="per" value="Noite"><span>Noite</span></label></div></fieldset>
+      <label><span class="rot">Data desejada (opcional)</span><input type="date" name="data" id="data"></label>
+      <button class="btn btn-ouro" type="submit">Enviar no WhatsApp</button>
+    </form>
+  </div>
 </section>
 
 <section class="onde" id="onde">
-<div class="wrap">
-<p class="tag">Onde fica</p>
-<h2>Av. São Miguel, 7920</h2>
-<p>Vila Norma · São Paulo, SP · 08070-001</p>
-<p>Confirme o horário pelo WhatsApp.</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Av.+S%C3%A3o+Miguel%2C+7920+Vila+Norma+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a>
-<a class="btn" href="https://www.instagram.com/clinicaikiro/" target="_blank" rel="noopener">Instagram</a>
-</div>
+  <div class="wrap onde-in">
+    <div class="onde-txt rv">
+      <i class="vertebras" aria-hidden="true"></i>
+      <p class="tag">Onde fica</p>
+      <h2>Av. São Miguel, 7920</h2>
+      <p>Vila Norma · São Paulo, SP · 08070-001</p>
+      <p>Estacionamento no local. Confirme o horário pelo WhatsApp.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+S%C3%A3o+Miguel%2C+7920+Vila+Norma+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn btn-linha" href="https://wa.me/5511975750186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <ul class="contato">
+        <li><a href="tel:+5511975750186">(11) 97575-0186</a></li>
+        <li><a href="https://www.instagram.com/clinicaikiro/" target="_blank" rel="noopener">@clinicaikiro</a></li>
+      </ul>
+    </div>
+    <div class="onde-mapa rv">
+      <iframe title="Mapa da Clínica IKIRO" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20S%C3%A3o%20Miguel%2C%207920%2C%20Vila%20Norma%2C%20S%C3%A3o%20Paulo&amp;output=embed"></iframe>
+    </div>
+  </div>
 </section>
 </main>
-<footer><img src="img/logo.svg" alt="IKIRO" loading="lazy" width="120" height="120"><p>(11) 97575-0186</p></footer>
-<a class="wa" href="https://wa.me/5511975750186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2z"/></svg></a>
-<script>
-const h=document.querySelector('header');let y=0;
-addEventListener('scroll',()=>{const n=scrollY;if(Math.abs(n-y)>6){h.classList.toggle('off',n>y&&n>90);y=n}},{passive:true});
-/* coluna da marca: vértebras desalinhadas que se encaixam */
-const NS='http://www.w3.org/2000/svg',col=document.getElementById('coluna'),vs=[];
-for(let i=0;i<22;i++){const t=i/21,y=12+t*414,x=45+13*Math.sin(t*Math.PI*2-.35),w=26+24*Math.sin(Math.PI*Math.min(1,t*1.02))*(1-.3*t);
-const pos=document.createElementNS(NS,'g');pos.setAttribute('transform',`translate(${x} ${y})`);const g=document.createElementNS(NS,'g');g.setAttribute('class','v');g.style.setProperty('--d',(i%2?1:-1)*(8+i%5*3)+'px');g.style.setProperty('--t',i*45+'ms');
-g.innerHTML=`<rect x="${-w/2}" y="-6.5" width="${w}" height="13" rx="6"/><path d="M${-w/2-9} 2l11-5v10z"/>`;pos.appendChild(g);col.appendChild(pos);vs.push(g)}
-const corpo=document.getElementById('corpo');
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){corpo.classList.add('alinhada');o.disconnect()}},{threshold:.3}).observe(corpo);
-const faixas=[[0,5],[5,11],[11,17],[17,22]];
-document.querySelectorAll('.zona').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.zona').forEach(z=>z.setAttribute('aria-pressed',z===b));vs.forEach((v,j)=>{v.style.setProperty('--t','0ms');v.classList.toggle('ativa',j>=faixas[i][0]&&j<faixas[i][1])});corpo.classList.add('alinhada');document.getElementById('zona').value=b.dataset.z});
-const d=new Date();document.getElementById('data').min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-document.getElementById('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dt=f.get('data');
-const m=`Olá! Montei minha sessão pelo site:\n• Técnica: ${f.get('tec')}\n• Região em foco: ${f.get('zona')}\n• Quem vem: ${f.get('quem')}\n• Período: ${f.get('per')}${dt?`\n• Data: ${dt.split('-').reverse().join('/')}`:''}\nPodemos agendar?`;
-location.href='https://wa.me/5511975750186?text='+encodeURIComponent(m)};
-</script>
+
+<footer>
+  <img src="img/logo.svg" alt="IKIRO" loading="lazy" width="96" height="96">
+  <p>Clínica IKIRO Esportiva · Massoterapia Avançada</p>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5511975750186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2z"/></svg></a>
+<script src="app.js?v=1"></script>
 </body>
 </html>
