@@ -10,99 +10,71 @@
 
   /* ---------- regiões do corpo: onde dói, o que indicamos ---------- */
   var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial'];
+  /* pontos em pixels da ilustração anatômica; OFF recorta cada vista (720 x 1285) */
+  var OFF = { f: [25, 30], b: [830, 30] }, LW = 720, LH = 1285;
   var R = {
     f: [
-      { id: 'cabeca', nome: 'Cabeça e rosto', pts: [[110, 30]], r: [26, 30], txt: 'Para desacelerar a cabeça e o rosto.', s: ['Massagem capilar', 'Massagem facial'] },
-      { id: 'pescoco', nome: 'Pescoço', pts: [[110, 76]], r: [16, 14], txt: 'Tensão de telas e de rotina.', s: ['Massagem terapêutica', 'Liberação miofascial'] },
-      { id: 'ombros', nome: 'Ombros', pts: [[70, 98], [150, 98]], r: [22, 16], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
-      { id: 'peito', nome: 'Peito', pts: [[110, 122]], r: [30, 20], txt: 'Postura fechada e respiração presa.', s: ['Massagem terapêutica', 'Shiatsu'] },
-      { id: 'bracos', nome: 'Braços', pts: [[54, 152], [166, 152]], r: [14, 34], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'abdomen', nome: 'Abdômen', pts: [[110, 170]], r: [26, 24], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual'] },
-      { id: 'quadril', nome: 'Quadril', pts: [[110, 238]], r: [34, 20], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'] },
-      { id: 'coxas', nome: 'Coxas', pts: [[88, 316], [132, 316]], r: [18, 40], txt: 'Cuidado para quem corre, treina ou fica em pé.', s: ['Massagem desportiva', 'Drenagem linfática'] },
-      { id: 'joelhos', nome: 'Joelhos', pts: [[88, 364], [132, 364]], r: [16, 14], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'] },
-      { id: 'pernas', nome: 'Pernas', pts: [[90, 412], [130, 412]], r: [14, 30], txt: 'Pernas cansadas no fim do dia.', s: ['Drenagem linfática', 'Massagem relaxante'] },
-      { id: 'pes', nome: 'Pés', pts: [[88, 472], [132, 472]], r: [16, 10], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
+      { id: 'cabeca', nome: 'Cabeça e rosto', pts: [[387, 125]], r: [55, 70], txt: 'Para desacelerar a cabeça e o rosto.', s: ['Massagem capilar', 'Massagem facial'] },
+      { id: 'pescoco', nome: 'Pescoço', pts: [[387, 238]], r: [38, 30], txt: 'Tensão de telas e de rotina.', s: ['Massagem terapêutica', 'Liberação miofascial'] },
+      { id: 'ombros', nome: 'Ombros', pts: [[262, 305], [512, 305]], r: [55, 42], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
+      { id: 'peito', nome: 'Peito', pts: [[387, 345]], r: [90, 50], txt: 'Postura fechada e respiração presa.', s: ['Massagem terapêutica', 'Shiatsu'] },
+      { id: 'bracos', nome: 'Braços', pts: [[200, 450], [575, 450]], r: [34, 80], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'abdomen', nome: 'Abdômen', pts: [[387, 515]], r: [62, 75], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual'] },
+      { id: 'quadril', nome: 'Quadril', pts: [[387, 650]], r: [100, 42], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'] },
+      { id: 'coxas', nome: 'Coxas', pts: [[318, 770], [458, 770]], r: [45, 100], txt: 'Cuidado para quem corre, treina ou fica em pé.', s: ['Massagem desportiva', 'Drenagem linfática'] },
+      { id: 'joelhos', nome: 'Joelhos', pts: [[335, 928], [440, 928]], r: [36, 34], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'] },
+      { id: 'pernas', nome: 'Pernas', pts: [[322, 1035], [452, 1035]], r: [34, 65], txt: 'Pernas cansadas no fim do dia.', s: ['Drenagem linfática', 'Massagem relaxante'] },
+      { id: 'pes', nome: 'Pés', pts: [[330, 1250], [445, 1250]], r: [38, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
     ],
     b: [
-      { id: 'cervical', nome: 'Cervical', pts: [[110, 76]], r: [16, 16], txt: 'Nuca rígida depois de horas na mesma posição.', s: ['Massagem terapêutica', 'Ventosaterapia'] },
-      { id: 'ombros-b', nome: 'Ombros', pts: [[70, 100], [150, 100]], r: [22, 16], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
-      { id: 'costas', nome: 'Costas altas', pts: [[110, 130]], r: [34, 24], txt: 'Costas carregadas pelo trabalho ou treino.', s: ['Massagem desportiva', 'Ventosaterapia'] },
-      { id: 'bracos-b', nome: 'Braços', pts: [[54, 152], [166, 152]], r: [14, 34], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'lombar', nome: 'Lombar', pts: [[110, 188]], r: [30, 20], txt: 'Para quem passa horas sentado ou em pé.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica', 'Acupuntura'] },
-      { id: 'gluteos', nome: 'Glúteos', pts: [[88, 246], [132, 246]], r: [20, 18], txt: 'Contorno e alívio na base da coluna.', s: ['Massagem modeladora', 'Lipo HD manual'] },
-      { id: 'coxas-b', nome: 'Parte de trás das coxas', pts: [[88, 322], [132, 322]], r: [18, 38], txt: 'Parte de trás pesada depois do treino.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'panturrilhas', nome: 'Panturrilhas', pts: [[90, 410], [130, 410]], r: [14, 34], txt: 'Cansaço e peso nas pernas.', s: ['Drenagem linfática', 'Massagem desportiva'] },
-      { id: 'pes-b', nome: 'Pés', pts: [[88, 472], [132, 472]], r: [16, 10], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
+      { id: 'cervical', nome: 'Cervical', pts: [[1190, 225]], r: [42, 42], txt: 'Nuca rígida depois de horas na mesma posição.', s: ['Massagem terapêutica', 'Ventosaterapia'] },
+      { id: 'ombros-b', nome: 'Ombros', pts: [[1085, 335], [1295, 335]], r: [55, 45], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
+      { id: 'costas', nome: 'Costas altas', pts: [[1190, 430]], r: [95, 60], txt: 'Costas carregadas pelo trabalho ou treino.', s: ['Massagem desportiva', 'Ventosaterapia'] },
+      { id: 'bracos-b', nome: 'Braços', pts: [[1030, 480], [1350, 480]], r: [34, 80], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'lombar', nome: 'Lombar', pts: [[1190, 585]], r: [75, 42], txt: 'Para quem passa horas sentado ou em pé.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica', 'Acupuntura'] },
+      { id: 'gluteos', nome: 'Glúteos', pts: [[1130, 650], [1250, 650]], r: [52, 45], txt: 'Contorno e alívio na base da coluna.', s: ['Massagem modeladora', 'Lipo HD manual'] },
+      { id: 'coxas-b', nome: 'Parte de trás das coxas', pts: [[1135, 800], [1245, 800]], r: [34, 85], txt: 'Parte de trás pesada depois do treino.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'panturrilhas', nome: 'Panturrilhas', pts: [[1130, 1015], [1245, 1015]], r: [34, 60], txt: 'Cansaço e peso nas pernas.', s: ['Drenagem linfática', 'Massagem desportiva'] },
+      { id: 'pes-b', nome: 'Pés', pts: [[1155, 1255], [1228, 1255]], r: [34, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
     ]
   };
-
-  /* ---------- desenho do corpo (SVG próprio) ---------- */
   function el(tag, attrs, parent) {
     var n = document.createElementNS(NS, tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(n);
     return n;
   }
-  function limb(g, d, w) {
-    el('path', { d: d, 'class': 'limb-o', 'stroke-width': w + 2.4 }, g);
-    el('path', { d: d, 'class': 'limb-f', 'stroke-width': w }, g);
-  }
-  function mirror(d) {
-    return d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, function (m, x, y) { return (220 - parseFloat(x)) + ' ' + y; });
-  }
-  function silhueta(svg, vista) {
+  /* a anatomia é uma ilustração real (img); aqui só entram os brilhos das regiões */
+  function brilhos(svg, vista) {
     var defs = el('defs', {}, svg);
-    var g1 = el('linearGradient', { id: 'ouroG' + vista, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
-    el('stop', { offset: 0, 'stop-color': '#f6df8e' }, g1); el('stop', { offset: 1, 'stop-color': '#c9951a' }, g1);
     var g2 = el('radialGradient', { id: 'brilho' + vista }, defs);
-    el('stop', { offset: 0, 'stop-color': '#f0cd6a', 'stop-opacity': .75 }, g2); el('stop', { offset: 1, 'stop-color': '#f0cd6a', 'stop-opacity': 0 }, g2);
-    var g = el('g', {}, svg);
-    /* braços e pernas (fundo), depois tronco, pescoço e cabeça */
-    limb(g, 'M70 96 L54 168 L44 238', 19); limb(g, mirror('M70 96 L54 168 L44 238'), 19);
-    el('ellipse', { cx: 42, cy: 258, rx: 9, ry: 15, 'class': 'sil' }, g); el('ellipse', { cx: 178, cy: 258, rx: 9, ry: 15, 'class': 'sil' }, g);
-    limb(g, 'M90 262 L88 362', 34); limb(g, mirror('M90 262 L88 362'), 34);
-    limb(g, 'M88 366 L90 452', 25); limb(g, mirror('M88 366 L90 452'), 25);
-    el('ellipse', { cx: 88, cy: 474, rx: 17, ry: 9, 'class': 'sil' }, g); el('ellipse', { cx: 132, cy: 474, rx: 17, ry: 9, 'class': 'sil' }, g);
-    limb(g, 'M110 60 L110 82', 24);
-    el('path', { 'class': 'sil', d: 'M72 90 Q110 76 148 90 Q147 130 141 160 Q135 188 136 208 Q150 228 147 264 L73 264 Q70 228 84 208 Q85 188 79 160 Q73 130 72 90 Z' }, g);
-    el('ellipse', { cx: 110, cy: 36, rx: 21, ry: 26, 'class': 'sil' }, g);
-    var d = [];
-    if (vista === 'f') {
-      d = ['M88 98 Q100 103 110 100 Q120 103 132 98', 'M110 104 L110 156', 'M95 124 Q110 136 125 124', 'M96 158 H124', 'M97 176 H123', 'M98 194 H122', 'M84 134 Q110 148 136 134'];
-      d.forEach(function (p) { el('path', { d: p, 'class': 'det' }, g); });
-      el('circle', { cx: 110, cy: 208, r: 2.4, 'class': 'det' }, g);
-    } else {
-      d = ['M84 106 Q96 102 104 120 Q98 142 84 134 Z', mirror('M84 106 Q96 102 104 120 Q98 142 84 134 Z'), 'M96 230 L110 262 L124 230 Z'];
-      d.forEach(function (p) { el('path', { d: p, 'class': 'det' }, g); });
-      for (var i = 0; i < 19; i++) {
-        var w = 9 + Math.sin(i / 18 * Math.PI) * 7;
-        el('rect', { x: 110 - w / 2, y: 80 + i * 8.6, width: w, height: 5.2, rx: 2.6, 'class': 'vert', style: 'animation-delay:' + (i * 90) + 'ms', fill: 'url(#ouroG' + vista + ')' }, g);
-      }
-    }
+    el('stop', { offset: 0, 'stop-color': '#ffe9a0', 'stop-opacity': .9 }, g2); el('stop', { offset: 1, 'stop-color': '#f0cd6a', 'stop-opacity': 0 }, g2);
     var hl = el('g', {}, svg);
     R[vista].forEach(function (reg) {
       reg.pts.forEach(function (p) {
-        el('ellipse', { cx: p[0], cy: p[1], rx: reg.r[0] * 1.3, ry: reg.r[1] * 1.3, 'class': 'hl', 'data-r': reg.id, fill: 'url(#brilho' + vista + ')' }, hl);
+        el('ellipse', { cx: p[0] - OFF[vista][0], cy: p[1] - OFF[vista][1], rx: reg.r[0] * 1.35, ry: reg.r[1] * 1.35, 'class': 'hl', 'data-r': reg.id, fill: 'url(#brilho' + vista + ')' }, hl);
       });
     });
   }
-
   var figura = $('#figura'), painel = $('#painel-in'), folha = $('#painel'), vistaAtual = 'f', selecionada = null, corpoVisivel = false, alto = false;
   var celular = matchMedia('(max-width: 899px)');
   ['f', 'b'].forEach(function (v) {
     var box = document.createElement('div');
     box.className = 'vista' + (v === 'f' ? '' : ' off');
     box.setAttribute('data-v', v);
-    var svg = el('svg', { viewBox: '0 0 220 500', 'aria-hidden': 'true', focusable: 'false' });
-    silhueta(svg, v);
+    var anat = document.createElement('div'); anat.className = 'anat';
+    var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'img/anatomia.svg';
+    im.style.width = (1538 / LW * 100) + '%'; im.style.left = (-OFF[v][0] / LW * 100) + '%'; im.style.top = (-OFF[v][1] / LH * 100) + '%';
+    anat.appendChild(im); box.appendChild(anat);
+    var svg = el('svg', { viewBox: '0 0 ' + LW + ' ' + LH, 'aria-hidden': 'true', focusable: 'false' });
+    brilhos(svg, v);
     box.appendChild(svg);
     R[v].forEach(function (reg) {
       reg.pts.forEach(function (p) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'ponto'; b.setAttribute('data-r', reg.id); b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-label', reg.nome + (v === 'b' ? ', costas' : ''));
-        b.style.left = (p[0] / 220 * 100) + '%'; b.style.top = (p[1] / 500 * 100) + '%';
+        b.style.left = ((p[0] - OFF[v][0]) / LW * 100) + '%'; b.style.top = ((p[1] - OFF[v][1]) / LH * 100) + '%';
         b.appendChild(document.createElement('i'));
         b.addEventListener('click', function () { escolher(v, reg.id, true); });
         box.appendChild(b);

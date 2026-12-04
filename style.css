@@ -67,7 +67,7 @@ section{position:relative;padding:clamp(76px,16vw,128px) 0;scroll-margin-top:12p
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid rgba(212,166,42,.45);border-radius:60px;background:var(--preto)}
 .seg button{min-width:116px;min-height:44px;padding:0 22px;border:0;border-radius:50px;background:none;color:var(--creme);font:700 15.5px Manrope,sans-serif;cursor:pointer;transition:transform .25s var(--ease),background-color .3s}
 .seg button[aria-pressed=true]{background:linear-gradient(135deg,#f6df8e,var(--ouro));color:#171204}
-.figura{position:relative;width:min(272px,70vw);aspect-ratio:220/500}
+.figura{position:relative;width:min(300px,78vw);aspect-ratio:720/1285;border-radius:30px;background:radial-gradient(ellipse at 50% 38%,#2a2417,#15120b 72%);box-shadow:inset 0 0 0 1px rgba(240,205,106,.28)}.anat{position:absolute;inset:0;overflow:hidden;border-radius:inherit}.anat img{position:absolute;max-width:none;height:auto;display:block;filter:saturate(.85) brightness(.88) contrast(1.05)}
 .vista{position:absolute;inset:0;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s}
 .vista.off{opacity:0;transform:scale(.94) translateY(10px);pointer-events:none;visibility:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
 .vista svg{display:block;width:100%;height:100%;overflow:visible}
@@ -207,7 +207,7 @@ blockquote{flex-basis:46%}
 .hero-foto::after{display:none}
 .hero-txt{grid-column:1;grid-row:1;padding:0}
 .palco-wrap{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:64px;align-items:stretch}.figura-col{margin:0;align-content:start}
-.figura{width:min(360px,100%)}
+.figura{width:min(400px,100%)}
 .dica{display:none}.p-fechar{display:none}.painel{align-self:start}.p-nota{display:block}.painel{position:sticky;inset:110px auto auto auto;max-width:none;margin:0;z-index:6;padding:34px;transform:none;opacity:1;pointer-events:auto;transition:none;box-shadow:0 18px 44px rgba(0,0,0,.45)}.painel h3{margin-right:0}
 .painel h3{font-size:38px}
 .p-txt{font-size:17.5px}
@@ -221,3 +221,5 @@ blockquote{max-width:none}
 .onde-in{grid-template-columns:1fr 1.1fr;gap:64px}
 .onde-mapa{aspect-ratio:5/4}
 }
+
+footer .cred{margin-top:8px;font-size:12px;color:#8f866c}
