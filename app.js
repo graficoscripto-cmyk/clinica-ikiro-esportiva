@@ -19,12 +19,12 @@
       { id: 'ombros', nome: 'Ombros', pts: [[262, 305], [512, 305]], r: [55, 42], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
       { id: 'peito', nome: 'Peito', pts: [[387, 345]], r: [90, 50], txt: 'Postura fechada e respiração presa.', s: ['Massagem terapêutica', 'Shiatsu'] },
       { id: 'bracos', nome: 'Braços', pts: [[200, 450], [575, 450]], r: [34, 80], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'abdomen', nome: 'Abdômen', pts: [[387, 515]], r: [62, 75], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual'] },
+      { id: 'abdomen', nome: 'Abdômen', pts: [[387, 515]], r: [62, 75], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual', 'Desconforto abdominal', 'Gases e inchaço', 'Gordura localizada', 'Retenção de líquidos'] },
       { id: 'quadril', nome: 'Quadril', pts: [[387, 650]], r: [100, 42], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'] },
       { id: 'coxas', nome: 'Coxas', pts: [[318, 770], [458, 770]], r: [45, 100], txt: 'Cuidado para quem corre, treina ou fica em pé.', s: ['Massagem desportiva', 'Drenagem linfática'] },
       { id: 'joelhos', nome: 'Joelhos', pts: [[335, 928], [440, 928]], r: [36, 34], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'] },
       { id: 'pernas', nome: 'Pernas', pts: [[322, 1035], [452, 1035]], r: [34, 65], txt: 'Pernas cansadas no fim do dia.', s: ['Drenagem linfática', 'Massagem relaxante'] },
-      { id: 'pes', nome: 'Pés', pts: [[330, 1250], [445, 1250]], r: [38, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
+      { id: 'pes', nome: 'Pés', pts: [[330, 1250], [445, 1250]], r: [38, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'] }
     ],
     b: [
       { id: 'cervical', nome: 'Cervical', pts: [[1190, 225]], r: [42, 42], txt: 'Nuca rígida depois de horas na mesma posição.', s: ['Massagem terapêutica', 'Ventosaterapia'] },
@@ -35,7 +35,7 @@
       { id: 'gluteos', nome: 'Glúteos', pts: [[1130, 650], [1250, 650]], r: [52, 45], txt: 'Contorno e alívio na base da coluna.', s: ['Massagem modeladora', 'Lipo HD manual'] },
       { id: 'coxas-b', nome: 'Parte de trás das coxas', pts: [[1135, 800], [1245, 800]], r: [34, 85], txt: 'Parte de trás pesada depois do treino.', s: ['Massagem desportiva', 'Liberação miofascial'] },
       { id: 'panturrilhas', nome: 'Panturrilhas', pts: [[1130, 1015], [1245, 1015]], r: [34, 60], txt: 'Cansaço e peso nas pernas.', s: ['Drenagem linfática', 'Massagem desportiva'] },
-      { id: 'pes-b', nome: 'Pés', pts: [[1155, 1255], [1228, 1255]], r: [34, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante'] }
+      { id: 'pes-b', nome: 'Pés', pts: [[1155, 1255], [1228, 1255]], r: [34, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'] }
     ]
   };
   function el(tag, attrs, parent) {
