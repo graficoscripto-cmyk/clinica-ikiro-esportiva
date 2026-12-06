@@ -9,7 +9,7 @@
   var wa = function (msg) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg); };
 
   /* ---------- regiões do corpo: onde dói, o que indicamos ---------- */
-  var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial'];
+  var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial', 'Head spa premium', 'Bota de compressão', 'Voucher presente: 2 técnicas', 'Voucher presente: 3 técnicas', 'Voucher presente: 4 técnicas'];
   /* pontos em pixels da ilustração anatômica; OFF recorta cada vista (720 x 1285) */
   var OFF = { f: [25, 30], b: [830, 30] }, LW = 720, LH = 1285;
   var R = {
