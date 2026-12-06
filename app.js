@@ -76,47 +76,133 @@
         b.setAttribute('aria-label', reg.nome + (v === 'b' ? ', costas' : ''));
         b.style.left = ((p[0] - OFF[v][0]) / LW * 100) + '%'; b.style.top = ((p[1] - OFF[v][1]) / LH * 100) + '%';
         b.appendChild(document.createElement('i'));
-        b.addEventListener('click', function () { escolher(v, reg.id, true); });
+        b.addEventListener('click', function () { alternar(v, reg.id); });
         box.appendChild(b);
       });
     });
     figura.appendChild(box);
   });
 
-  function limpar() {
-    selecionada = null; $$('.hl').forEach(function (h) { h.classList.remove('on'); }); $$('.ponto').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
-    painel.innerHTML = '<p class="p-tag">Seu corpo</p><h3>Escolha um ponto</h3><p class="p-txt">Toque em um ponto dourado.</p>';
-    painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
-    acomodar();
+  /* ---------- seleção de várias regiões, benefício e ênfase ---------- */
+  var API = 'https://n8n.187.53.124.11.sslip.io/webhook/ikiro-quiz-evento';
+  var CONTA = true, TESTE = false, vistos = {};
+  try { if (localStorage.getItem('ikiro_noc')) CONTA = false; if (localStorage.getItem('ikiro_teste')) TESTE = true; } catch (e) {}
+  function contar(chave, unico) {
+    if (!CONTA) return;
+    if (unico) { if (vistos[chave]) return; vistos[chave] = 1; }
+    try { fetch(API + '?q=' + (TESTE ? 'teste' : 'site') + '&k=' + encodeURIComponent(chave), { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  /* no celular a folha só aparece com uma região escolhida e vai para o lado oposto ao ponto, para não cobri-lo */
-  function acomodar(novo) {
-    folha.classList.toggle('ativo', !!selecionada && corpoVisivel);
-    if (novo && celular.matches) {
-      var b = $('.ponto[aria-pressed=true]', figura.querySelector('.vista:not(.off)'));
-      if (b) { var r = b.getBoundingClientRect(), c = r.top + r.height / 2; if (c > innerHeight * 0.42 || c < 70) scrollBy({ top: c - innerHeight * 0.26, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-    }
-  }
+  var QUEIXAS = [['dor', 'Dor'], ['tensao', 'Tensão'], ['rigidez', 'Rigidez'], ['inchaco', 'Inchaço'], ['formigamento', 'Formigamento'], ['cansaco', 'Peso e cansaço'], ['relaxar', 'Quero relaxar']];
+  var sel = [], ultima = null, queixas = [], aberto = false;
   function achar(v, id) { return R[v].filter(function (r) { return r.id === id; })[0]; }
-  function escolher(v, id) {
-    var reg = achar(v, id); if (!reg) return;
-    selecionada = { v: v, id: id };
-    $$('.ponto').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === id && b.closest('.vista').getAttribute('data-v') === v)); });
-    $$('.hl').forEach(function (h) { h.classList.toggle('on', h.getAttribute('data-r') === id); });
-    var lado = v === 'b' ? ' (costas)' : '';
-    var msg = 'Olá! Vim pelo site da IKIRO. Sinto desconforto em: ' + reg.nome + lado + '. Quero saber sobre: ' + reg.s.join(', ') + '. Podemos agendar?';
-    painel.innerHTML = '<p class="p-tag">Região escolhida</p><h3></h3><p class="p-txt"></p><ul class="ind"></ul>' +
-      '<button type="button" class="p-fechar" aria-label="Fechar">×</button><a class="btn btn-ouro" target="_blank" rel="noopener">Agendar para esta região</a><a class="p-link" href="#monte">Montar sessão completa</a>' +
-      '<p class="p-nota">A indicação final é feita na avaliação com a equipe.</p>';
-    $('h3', painel).textContent = reg.nome;
-    $('.p-txt', painel).textContent = reg.txt;
-    reg.s.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; $('.ind', painel).appendChild(li); });
-    $('.btn', painel).href = wa(msg);
-    $('.p-link', painel).onclick = function () { $('#tec').value = reg.s[0]; $('#zona').value = reg.nome; };
-    $('.p-fechar', painel).onclick = limpar;
-    painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
-    acomodar(true);
+  function indice(v, id) { for (var i = 0; i < sel.length; i++) if (sel[i].v === v && sel[i].id === id) return i; return -1; }
+
+  painel.innerHTML =
+    '<div class="pn-topo"><div><p class="p-tag">Sua seleção</p><h3 id="sel-titulo">Escolha um ponto</h3></div><button type="button" class="p-fechar" aria-label="Fechar">×</button></div>' +
+    '<p class="p-txt" id="sel-sub">Toque em quantos pontos quiser. Toque de novo para tirar.</p>' +
+    '<ul class="sel-lista" id="sel-lista"></ul>' +
+    '<div class="enfase" id="enfase" hidden><h4>Qual é a ênfase?</h4><p class="enf-s">Conte o que mais incomoda. Isso ajuda a equipe a indicar a técnica certa.</p><div class="q-chips" role="group" aria-label="Queixas"></div>' +
+    '<label class="q-rot" for="queixa">Com as suas palavras (opcional)</label><textarea id="queixa" maxlength="240" rows="3" placeholder="Ex.: dor que piora ao levantar da cadeira"></textarea>' +
+    '<button type="button" class="mic" id="mic" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg><span>Falar em vez de digitar</span></button><p class="mic-st" id="mic-st" aria-live="polite"></p></div>' +
+    '<a class="btn btn-ouro" id="sel-wa" target="_blank" rel="noopener" hidden>Agendar com estas regiões</a>' +
+    '<a class="p-link" id="sel-monte" href="#monte" hidden>Montar sessão completa</a>' +
+    '<button type="button" class="p-link" id="sel-limpar" hidden>Limpar seleção</button>' +
+    '<p class="p-nota">A indicação final é feita na avaliação com a equipe.</p>';
+  var elLista = $('#sel-lista'), elTit = $('#sel-titulo'), elSub = $('#sel-sub'), elEnf = $('#enfase'), elWa = $('#sel-wa'), elMonte = $('#sel-monte'), elLimpar = $('#sel-limpar'), ta = $('#queixa');
+  var chips = $('.q-chips', painel);
+  QUEIXAS.forEach(function (q) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'q-chip'; b.textContent = q[1]; b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-q', q[0]);
+    b.onclick = function () {
+      var i = queixas.indexOf(q[0]); if (i > -1) queixas.splice(i, 1); else { queixas.push(q[0]); contar('q_' + q[0], true); }
+      b.setAttribute('aria-pressed', String(i < 0)); atualizarLinks();
+    };
+    chips.appendChild(b);
+  });
+  ta.addEventListener('input', atualizarLinks);
+
+  /* barra compacta e fundo da folha, só no celular */
+  var barraSel = document.createElement('div'); barraSel.className = 'sel-barra'; barraSel.id = 'sel-barra';
+  barraSel.innerHTML = '<div class="sb-txt"><b></b><span></span></div><button type="button" class="btn btn-ouro sb-abrir">Ver tudo</button>';
+  var fundo = document.createElement('div'); fundo.className = 'painel-fundo';
+  document.body.appendChild(barraSel); document.body.appendChild(fundo);
+
+  function abrir() { aberto = true; folha.classList.add('aberto'); fundo.classList.add('on'); var f = $('.p-fechar', painel); if (f) f.focus({ preventScroll: true }); }
+  function fechar() { aberto = false; folha.classList.remove('aberto'); fundo.classList.remove('on'); var b = $('.sb-abrir', barraSel); if (b && celular.matches && sel.length) b.focus({ preventScroll: true }); }
+  $('.sb-abrir', barraSel).onclick = abrir;
+  $('.p-fechar', painel).onclick = fechar;
+  fundo.onclick = fechar;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aberto) fechar(); });
+  celular.addEventListener && celular.addEventListener('change', function () { if (!celular.matches) fechar(); });
+
+  function nomeCompleto(s) { return s.reg.nome + (s.v === 'b' ? ' (costas)' : ''); }
+  function mensagem() {
+    var l = ['Olá! Vim pelo site da IKIRO e marquei no corpo:'];
+    sel.forEach(function (s) { l.push('• ' + nomeCompleto(s) + ': ' + s.reg.s.join(', ')); });
+    if (queixas.length) l.push('Ênfase: ' + queixas.map(function (k) { return QUEIXAS.filter(function (q) { return q[0] === k; })[0][1].toLowerCase(); }).join(', '));
+    var t = ta.value.trim(); if (t) l.push('Em minhas palavras: ' + t);
+    l.push('Podemos agendar?');
+    return l.join('\n');
   }
+  function atualizarLinks() {
+    elWa.href = wa(mensagem());
+  }
+
+  function pintar(novaChave) {
+    $$('.ponto').forEach(function (b) { b.setAttribute('aria-pressed', String(indice(b.closest('.vista').getAttribute('data-v'), b.getAttribute('data-r')) > -1)); });
+    $$('.hl').forEach(function (h) { h.classList.toggle('on', indice(h.closest('.vista').getAttribute('data-v'), h.getAttribute('data-r')) > -1); });
+    elLista.innerHTML = '';
+    sel.forEach(function (s) {
+      var li = document.createElement('li'); li.className = 'sel-it' + (s.v + ':' + s.id === novaChave ? ' nova' : '');
+      li.innerHTML = '<b></b><p class="ben"></p><ul class="ind"></ul><button type="button" class="tirar"><span aria-hidden="true">×</span></button>';
+      $('b', li).textContent = nomeCompleto(s); $('.ben', li).textContent = s.reg.txt;
+      s.reg.s.forEach(function (n) { var c = document.createElement('li'); c.textContent = n; $('.ind', li).appendChild(c); });
+      var t = $('.tirar', li); t.setAttribute('aria-label', 'Tirar ' + nomeCompleto(s)); t.onclick = function () { alternar(s.v, s.id); };
+      elLista.appendChild(li);
+    });
+    var n = sel.length, tem = n > 0;
+    elTit.textContent = tem ? (n === 1 ? '1 região escolhida' : n + ' regiões escolhidas') : 'Escolha um ponto';
+    elSub.hidden = tem;
+    elEnf.hidden = !tem; elWa.hidden = !tem; elMonte.hidden = !tem; elLimpar.hidden = !tem;
+    atualizarLinks();
+    /* barra compacta: mostra na hora o benefício da última região tocada */
+    var ult = sel[sel.length - 1];
+    barraSel.classList.toggle('on', tem && corpoVisivel);
+    if (ult) { $('b', barraSel).textContent = nomeCompleto(ult) + (n > 1 ? '  +' + (n - 1) : ''); $('span', barraSel).textContent = ult.reg.txt; }
+    if (!tem && aberto) fechar();
+  }
+  function alternar(v, id) {
+    var reg = achar(v, id); if (!reg) return;
+    var i = indice(v, id);
+    if (i > -1) { sel.splice(i, 1); pintar(); }
+    else { sel.push({ v: v, id: id, reg: reg }); contar('r_' + id, true); pintar(v + ':' + id); }
+  }
+  elLimpar.onclick = function () { sel = []; queixas = []; $$('.q-chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); ta.value = ''; pintar(); };
+  elWa.addEventListener('click', function () { contar('cta_corpo'); });
+  elMonte.onclick = function () {
+    if (!sel.length) return;
+    $('#tec').value = sel[0].reg.s[0];
+    $('#zona').value = sel.length === 1 ? sel[0].reg.nome : 'Corpo todo';
+    fechar();
+  };
+
+  /* ditado por voz, quando o navegador permite */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $('#mic'), micSt = $('#mic-st');
+  if (SR) {
+    mic.hidden = false;
+    var rec = null, ouvindo = false;
+    mic.onclick = function () {
+      if (ouvindo && rec) { rec.stop(); return; }
+      try { rec = new SR(); } catch (e) { return; }
+      rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false;
+      var base = ta.value.trim();
+      rec.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = ((base ? base + ' ' : '') + t).slice(0, 240); atualizarLinks(); };
+      rec.onstart = function () { ouvindo = true; mic.setAttribute('aria-pressed', 'true'); micSt.textContent = 'Ouvindo. Toque de novo para parar.'; };
+      rec.onend = function () { ouvindo = false; mic.setAttribute('aria-pressed', 'false'); if (/^Ouvindo/.test(micSt.textContent)) micSt.textContent = ''; };
+      rec.onerror = function () { micSt.textContent = 'Não consegui ouvir agora. Você pode digitar.'; };
+      try { rec.start(); } catch (e) { micSt.textContent = 'Não consegui ouvir agora. Você pode digitar.'; }
+    };
+  }
+  pintar();
 
   $$('.seg button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -124,13 +210,8 @@
       vistaAtual = v;
       $$('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       $$('.vista').forEach(function (s) { s.classList.toggle('off', s.getAttribute('data-v') !== v); });
-      /* a escolha acompanha o lado; se a região não existe no outro lado, o painel volta ao início */
-      var igual = selecionada && R[v].filter(function (r) { return r.nome === achar(selecionada.v, selecionada.id).nome; })[0];
-      if (igual) escolher(v, igual.id);
-      else limpar();
     });
   });
-
   /* ---------- formulário ---------- */
   var tec = $('#tec'), zona = $('#zona');
   TECNICAS.forEach(function (t) { var o = document.createElement('option'); o.textContent = t; tec.appendChild(o); });
@@ -177,8 +258,7 @@
   /* o botão de WhatsApp some enquanto o painel do corpo já traz o próprio botão */
   var botao = $('#wa');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (l) { corpoVisivel = l[0].intersectionRatio > 0.04; botao.classList.toggle('off', corpoVisivel); acomodar(); }, { threshold: [0, 0.2] }).observe($('#corpo'));
-    addEventListener('scroll', function () { if (selecionada && corpoVisivel) requestAnimationFrame(function () { acomodar(); }); }, { passive: true });
+    new IntersectionObserver(function (l) { corpoVisivel = l[0].intersectionRatio > 0.04; botao.classList.toggle('off', corpoVisivel); barraSel.classList.toggle('on', sel.length > 0 && corpoVisivel); if (!corpoVisivel && aberto) fechar(); }, { threshold: [0, 0.2] }).observe($('#corpo'));
   }
 
   /* leve movimento da foto de abertura (só transform) */
