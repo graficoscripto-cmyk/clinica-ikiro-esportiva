@@ -9,33 +9,39 @@
   var wa = function (msg) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg); };
 
   /* ---------- regiões do corpo: onde dói, o que indicamos ---------- */
-  var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial', 'Head spa premium', 'Bota de compressão', 'Voucher presente: 2 técnicas', 'Voucher presente: 3 técnicas', 'Voucher presente: 4 técnicas'];
-  /* pontos em pixels da ilustração anatômica; OFF recorta cada vista (720 x 1285) */
-  var OFF = { f: [25, 30], b: [830, 30] }, LW = 720, LH = 1285;
+  var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial', 'Head spa premium', 'Bota de compressão', 'Infravermelho', 'Ultrassom', 'Escalda-pés', 'Voucher presente: 2 técnicas', 'Voucher presente: 3 técnicas', 'Voucher presente: 4 técnicas'];
+  /* pontos em pixels das artes de anatomia da IKIRO (img/anatomia-frente|costas.webp), recortadas a partir de OFF */
+  var OFF = { f: [20, 195], b: [20, 195] }, LW = 550, LH = 865;
   var R = {
     f: [
-      { id: 'cabeca', nome: 'Cabeça e rosto', pts: [[387, 125]], r: [55, 70], txt: 'Para desacelerar a cabeça e o rosto.', s: ['Massagem capilar', 'Massagem facial'] },
-      { id: 'pescoco', nome: 'Pescoço', pts: [[387, 238]], r: [38, 30], txt: 'Tensão de telas e de rotina.', s: ['Massagem terapêutica', 'Liberação miofascial'] },
-      { id: 'ombros', nome: 'Ombros', pts: [[262, 305], [512, 305]], r: [55, 42], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
-      { id: 'peito', nome: 'Peito', pts: [[387, 345]], r: [90, 50], txt: 'Postura fechada e respiração presa.', s: ['Massagem terapêutica', 'Shiatsu'] },
-      { id: 'bracos', nome: 'Braços', pts: [[200, 450], [575, 450]], r: [34, 80], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'abdomen', nome: 'Abdômen', pts: [[387, 515]], r: [62, 75], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual', 'Desconforto abdominal', 'Gases e inchaço', 'Gordura localizada', 'Retenção de líquidos'] },
-      { id: 'quadril', nome: 'Quadril', pts: [[387, 650]], r: [100, 42], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'] },
-      { id: 'coxas', nome: 'Coxas', pts: [[318, 770], [458, 770]], r: [45, 100], txt: 'Cuidado para quem corre, treina ou fica em pé.', s: ['Massagem desportiva', 'Drenagem linfática'] },
-      { id: 'joelhos', nome: 'Joelhos', pts: [[335, 928], [440, 928]], r: [36, 34], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'] },
-      { id: 'pernas', nome: 'Pernas', pts: [[322, 1035], [452, 1035]], r: [34, 65], txt: 'Pernas cansadas no fim do dia.', s: ['Drenagem linfática', 'Massagem relaxante'] },
-      { id: 'pes', nome: 'Pés', pts: [[330, 1250], [445, 1250]], r: [38, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'] }
+      { id: 'cabeca', nome: 'Cabeça e rosto', pts: [[292, 338]], r: [34, 42], txt: 'Para desacelerar a cabeça e o rosto.', s: ['Massagem capilar', 'Massagem facial'] },
+      { id: 'pescoco', nome: 'Pescoço', pts: [[292, 405]], r: [26, 20], txt: 'Tensão de telas e de rotina.', s: ['Massagem terapêutica', 'Liberação miofascial'] },
+      { id: 'ombros', nome: 'Ombros', pts: [[211, 441], [375, 441]], r: [30, 26], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'], art: 1 },
+      { id: 'peito', nome: 'Peito', pts: [[292, 478]], r: [62, 36], txt: 'Postura fechada e respiração presa.', s: ['Massagem terapêutica', 'Shiatsu'] },
+      { id: 'bracos', nome: 'Braços', pts: [[196, 503], [390, 503]], r: [22, 42], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'cotovelo', nome: 'Cotovelos', pts: [[184, 561], [401, 561]], r: [26, 26], txt: 'Esforço repetido e treino pesado.', s: ['Liberação miofascial', 'Acupuntura'], art: 1 },
+      { id: 'abdomen', nome: 'Abdômen', pts: [[292, 560]], r: [42, 48], txt: 'Contorno e conforto na região.', s: ['Massagem modeladora', 'Lipo HD manual', 'Desconforto abdominal', 'Gases e inchaço', 'Gordura localizada', 'Retenção de líquidos'] },
+      { id: 'mao', nome: 'Pulsos e mãos', pts: [[161, 649], [153, 678], [424, 649], [431, 678]], r: [26, 30], txt: 'Para quem digita, dirige ou trabalha com as mãos.', s: ['Massagem terapêutica', 'Acupuntura'], art: 1 },
+      { id: 'quadril', nome: 'Quadril', pts: [[250, 649], [338, 649]], r: [30, 28], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'], art: 1 },
+      { id: 'coxas', nome: 'Coxas', pts: [[254, 718], [334, 718]], r: [26, 52], txt: 'Cuidado para quem corre, treina ou fica em pé.', s: ['Massagem desportiva', 'Drenagem linfática'] },
+      { id: 'joelhos', nome: 'Joelhos', pts: [[246, 787], [345, 787]], r: [30, 30], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'], art: 1 },
+      { id: 'pernas', nome: 'Pernas', pts: [[236, 862], [354, 862]], r: [24, 48], txt: 'Pernas cansadas no fim do dia.', s: ['Drenagem linfática', 'Massagem relaxante'] },
+      { id: 'pes', nome: 'Tornozelos e pés', pts: [[229, 934], [217, 968], [358, 934], [371, 968]], r: [26, 26], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'], art: 1 }
     ],
     b: [
-      { id: 'cervical', nome: 'Cervical', pts: [[1190, 225]], r: [42, 42], txt: 'Nuca rígida depois de horas na mesma posição.', s: ['Massagem terapêutica', 'Ventosaterapia'] },
-      { id: 'ombros-b', nome: 'Ombros', pts: [[1085, 335], [1295, 335]], r: [55, 45], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'] },
-      { id: 'costas', nome: 'Costas altas', pts: [[1190, 430]], r: [95, 60], txt: 'Costas carregadas pelo trabalho ou treino.', s: ['Massagem desportiva', 'Ventosaterapia'] },
-      { id: 'bracos-b', nome: 'Braços', pts: [[1030, 480], [1350, 480]], r: [34, 80], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'lombar', nome: 'Lombar', pts: [[1190, 585]], r: [75, 42], txt: 'Para quem passa horas sentado ou em pé.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica', 'Acupuntura'] },
-      { id: 'gluteos', nome: 'Glúteos', pts: [[1130, 650], [1250, 650]], r: [52, 45], txt: 'Contorno e alívio na base da coluna.', s: ['Massagem modeladora', 'Lipo HD manual'] },
-      { id: 'coxas-b', nome: 'Parte de trás das coxas', pts: [[1135, 800], [1245, 800]], r: [34, 85], txt: 'Parte de trás pesada depois do treino.', s: ['Massagem desportiva', 'Liberação miofascial'] },
-      { id: 'panturrilhas', nome: 'Panturrilhas', pts: [[1130, 1015], [1245, 1015]], r: [34, 60], txt: 'Cansaço e peso nas pernas.', s: ['Drenagem linfática', 'Massagem desportiva'] },
-      { id: 'pes-b', nome: 'Pés', pts: [[1155, 1255], [1228, 1255]], r: [34, 28], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'] }
+      { id: 'cervical', nome: 'Cervical', pts: [[280, 387]], r: [28, 30], txt: 'Nuca rígida depois de horas na mesma posição.', s: ['Massagem terapêutica', 'Ventosaterapia'] },
+      { id: 'ombros-b', nome: 'Ombros', pts: [[192, 427], [367, 427]], r: [30, 26], txt: 'Peso que o dia ou o treino deixam.', s: ['Liberação miofascial', 'Ventosaterapia'], art: 1 },
+      { id: 'costas', nome: 'Costas altas', pts: [[280, 470]], r: [66, 44], txt: 'Costas carregadas pelo trabalho ou treino.', s: ['Massagem desportiva', 'Ventosaterapia'] },
+      { id: 'bracos-b', nome: 'Braços', pts: [[173, 490], [386, 490]], r: [22, 42], txt: 'Para quem treina ou usa muito as mãos.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'cotovelo-b', nome: 'Cotovelos', pts: [[157, 549], [395, 549]], r: [26, 26], txt: 'Esforço repetido e treino pesado.', s: ['Liberação miofascial', 'Acupuntura'], art: 1 },
+      { id: 'lombar', nome: 'Lombar', pts: [[278, 600]], r: [48, 34], txt: 'Para quem passa horas sentado ou em pé.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica', 'Acupuntura'] },
+      { id: 'mao-b', nome: 'Pulsos e mãos', pts: [[133, 643], [127, 670], [418, 643], [423, 670]], r: [26, 30], txt: 'Para quem digita, dirige ou trabalha com as mãos.', s: ['Massagem terapêutica', 'Acupuntura'], art: 1 },
+      { id: 'quadril-b', nome: 'Quadril', pts: [[236, 647], [320, 647]], r: [30, 28], txt: 'Quadril travado pede ajuste e alívio.', s: ['Quiropraxia japonesa (Seitai)', 'Massagem terapêutica'], art: 1 },
+      { id: 'gluteos', nome: 'Glúteos', pts: [[278, 688]], r: [58, 30], txt: 'Contorno e alívio na base da coluna.', s: ['Massagem modeladora', 'Lipo HD manual'] },
+      { id: 'coxas-b', nome: 'Parte de trás das coxas', pts: [[234, 737], [320, 737]], r: [24, 44], txt: 'Parte de trás pesada depois do treino.', s: ['Massagem desportiva', 'Liberação miofascial'] },
+      { id: 'joelhos-b', nome: 'Joelhos', pts: [[207, 797], [345, 797]], r: [30, 30], txt: 'Apoio para quem se movimenta muito.', s: ['Liberação miofascial', 'Acupuntura'], art: 1 },
+      { id: 'panturrilhas', nome: 'Panturrilhas', pts: [[212, 872], [342, 872]], r: [24, 44], txt: 'Cansaço e peso nas pernas.', s: ['Drenagem linfática', 'Massagem desportiva'] },
+      { id: 'pes-b', nome: 'Tornozelos e pés', pts: [[203, 954], [190, 990], [346, 954], [359, 990]], r: [26, 26], txt: 'Pés que carregam o dia inteiro.', s: ['Reflexologia', 'Massagem relaxante', 'Escalda-pés'], art: 1 }
     ]
   };
   function el(tag, attrs, parent) {
@@ -63,8 +69,8 @@
     box.className = 'vista' + (v === 'f' ? '' : ' off');
     box.setAttribute('data-v', v);
     var anat = document.createElement('div'); anat.className = 'anat';
-    var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = 'img/anatomia.svg';
-    im.style.width = (1538 / LW * 100) + '%'; im.style.left = (-OFF[v][0] / LW * 100) + '%'; im.style.top = (-OFF[v][1] / LH * 100) + '%';
+    var im = new Image(); im.decoding = 'async'; im.width = 1100; im.height = 1730; im.src = 'img/anatomia-' + (v === 'f' ? 'frente' : 'costas') + '.webp';
+    im.alt = 'Anatomia IKIRO, vista de ' + (v === 'f' ? 'frente' : 'costas');
     anat.appendChild(im); box.appendChild(anat);
     var svg = el('svg', { viewBox: '0 0 ' + LW + ' ' + LH, 'aria-hidden': 'true', focusable: 'false' });
     brilhos(svg, v);
@@ -72,7 +78,7 @@
     R[v].forEach(function (reg) {
       reg.pts.forEach(function (p) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'ponto'; b.setAttribute('data-r', reg.id); b.setAttribute('aria-pressed', 'false');
+        b.type = 'button'; b.className = 'ponto' + (reg.art ? ' art' : ''); b.setAttribute('data-r', reg.id); b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-label', reg.nome + (v === 'b' ? ', costas' : ''));
         b.style.left = ((p[0] - OFF[v][0]) / LW * 100) + '%'; b.style.top = ((p[1] - OFF[v][1]) / LH * 100) + '%';
         b.appendChild(document.createElement('i'));
