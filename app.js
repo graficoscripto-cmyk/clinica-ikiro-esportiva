@@ -9,7 +9,6 @@
   var wa = function (msg) { return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg); };
 
   /* ---------- regiões do corpo: onde dói, o que indicamos ---------- */
-  var TECNICAS = ['Quero uma indicação', 'Massagem desportiva', 'Liberação miofascial', 'Massagem terapêutica', 'Massagem relaxante', 'Quiropraxia japonesa (Seitai)', 'Acupuntura', 'Ventosaterapia', 'Shiatsu', 'Pedras quentes', 'Velas quentes', 'Reflexologia', 'Drenagem linfática', 'Massagem modeladora', 'Lipo HD manual', 'Massagem capilar', 'Massagem facial', 'Head spa premium', 'Bota de compressão', 'Infravermelho', 'Ultrassom', 'Escalda-pés', 'Voucher presente: 2 técnicas', 'Voucher presente: 3 técnicas', 'Voucher presente: 4 técnicas'];
   /* pontos em pixels das artes de anatomia da IKIRO (img/anatomia-frente|costas.webp), recortadas a partir de OFF */
   var OFF = { f: [20, 195], b: [20, 195] }, LW = 550, LH = 865;
   var R = {
@@ -186,8 +185,12 @@
   elWa.addEventListener('click', function () { contar('cta_corpo'); });
   elMonte.onclick = function () {
     if (!sel.length) return;
-    $('#tec').value = sel[0].reg.s[0];
+    sel.forEach(function (s) {
+      var c = $('#form input[value="' + s.reg.s[0] + '"]');
+      if (c) { c.checked = true; if (c.name === 'outra') $('#outras').open = true; }
+    });
     $('#zona').value = sel.length === 1 ? sel[0].reg.nome : 'Corpo todo';
+    somar();
     fechar();
   };
 
@@ -218,18 +221,69 @@
       $$('.vista').forEach(function (s) { s.classList.toggle('off', s.getAttribute('data-v') !== v); });
     });
   });
-  /* ---------- formulário ---------- */
-  var tec = $('#tec'), zona = $('#zona');
-  TECNICAS.forEach(function (t) { var o = document.createElement('option'); o.textContent = t; tec.appendChild(o); });
+  /* ---------- formulário: combo por pilares, total e confirmação ---------- */
+  /* preço por quantidade de técnicas dos pilares (informado pela clínica) */
+  var PRECOS = { 2: 200, 3: 230, 4: 250 };
+  var VOUCHER = { 2: 'Day Spa Simples', 3: 'Day Spa Premium', 4: 'Day Spa Ultra Premium' };
+  /* valor agregado por item: preencha em reais para somar ao total; sem valor, aparece "a confirmar" */
+  var VALOR_ITEM = { 'Pedras quentes': null, 'Velas quentes': null, 'Chá quente no final': null };
+  var form = $('#form'), zona = $('#zona'), conf = $('#conf');
   var zonas = ['Corpo todo']; ['f', 'b'].forEach(function (v) { R[v].forEach(function (r) { if (zonas.indexOf(r.nome) < 0) zonas.push(r.nome); }); });
   zonas.forEach(function (z) { var o = document.createElement('option'); o.textContent = z; zona.appendChild(o); });
   var d = new Date(); $('#data').min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  $('#form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = new FormData(e.target), dt = f.get('data');
-    var m = 'Olá! Montei minha sessão pelo site:\n• Técnica: ' + f.get('tec') + '\n• Região em foco: ' + f.get('zona') + '\n• Quem vem: ' + f.get('quem') + '\n• Período: ' + f.get('per') + (dt ? '\n• Data: ' + dt.split('-').reverse().join('/') : '') + '\nPodemos agendar?';
-    location.href = wa(m);
+  function marcados(nome) { return $$('input[name="' + nome + '"]:checked', form).map(function (i) { return i.value; }); }
+  function combo() {
+    var tec = marcados('tec'), outros = marcados('extra').concat(marcados('outra')), n = tec.length;
+    var soma = 0, pendente = [];
+    outros.forEach(function (x) { if (typeof VALOR_ITEM[x] === 'number') soma += VALOR_ITEM[x]; else pendente.push(x); });
+    var base = PRECOS[n] || null, total;
+    if (!n && !outros.length) total = 'Escolha acima';
+    else if (base) total = 'R$ ' + (base + soma) + (pendente.length ? ' + itens a confirmar' : '');
+    else total = 'Valor a confirmar';
+    var qtd = n === 0 ? (outros.length ? 'Itens escolhidos: ' + outros.length : 'Nenhuma técnica escolhida') : n === 1 ? '1 técnica: escolha mais 1 para o combo' : n + ' técnicas' + (n > 4 ? ' (acima do combo)' : '');
+    return { tec: tec, outros: outros, n: n, total: total, qtd: qtd, voucher: marcados('voucher').length > 0 };
+  }
+  function somar() {
+    var c = combo();
+    $('#total-n').textContent = c.qtd; $('#total-v').textContent = c.total;
+    $$('#precos li').forEach(function (li) { li.classList.toggle('on', +li.getAttribute('data-n') === c.n); });
+    $$('.marcar', form).forEach(function (b) {
+      var todos = $$('input', b.parentNode).every(function (i) { return i.checked; });
+      b.textContent = todos ? 'Desmarcar a combinação' : 'Marcar a combinação';
+    });
+  }
+  $$('.marcar', form).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = $$('input', b.parentNode), todos = l.every(function (i) { return i.checked; });
+      l.forEach(function (i) { i.checked = !todos; }); somar();
+    });
   });
+  form.addEventListener('change', somar);
+  somar();
+  var mensagemSessao = '';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(form), dt = f.get('data'), c = combo(), quem = f.get('quem');
+    var linhas = [
+      ['Técnicas', c.tec.length ? c.tec.join(', ') : 'Quero uma indicação'],
+      c.outros.length ? ['Também quero', c.outros.join(', ')] : null,
+      c.voucher ? ['Voucher presente', VOUCHER[c.n] || 'personalizado'] : null,
+      ['Região em foco', f.get('zona')], ['Quem vem', quem], ['Período', f.get('per')],
+      dt ? ['Data', dt.split('-').reverse().join('/')] : null
+    ].filter(Boolean);
+    var total = c.total === 'Escolha acima' ? 'Valor a confirmar' : c.total;
+    var obs = quem === 'Só eu' ? '' : 'Valor para 1 pessoa. Para mais pessoas, a equipe confirma o total.';
+    mensagemSessao = 'Olá! Montei minha sessão pelo site:\n' + linhas.map(function (l) { return '• ' + l[0] + ': ' + l[1]; }).join('\n') +
+      '\n• Total mostrado no site: ' + total + (obs ? ' (por pessoa)' : '') + '\nPodemos agendar?';
+    var ul = $('#conf-l'); ul.innerHTML = '';
+    linhas.forEach(function (l) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = l[0]; li.appendChild(b); li.appendChild(document.createTextNode(l[1])); ul.appendChild(li); });
+    $('#conf-v').textContent = 'Total: ' + total; $('#conf-o').textContent = obs;
+    if (conf.showModal) conf.showModal(); else if (confirm('Total: ' + total + '. Enviar no WhatsApp?')) location.href = wa(mensagemSessao);
+  });
+  $('#conf-ok').addEventListener('click', function () { conf.close(); location.href = wa(mensagemSessao); });
+  $('#conf-volta').addEventListener('click', function () { conf.close(); });
+  /* o botão flutuante não cobre o total nem o botão do formulário */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { $('#wa').classList.toggle('off', l[0].isIntersecting); }, { rootMargin: '-30% 0px -10% 0px' }).observe(form);
 
   /* ---------- vértebras da marca, antes de cada título ---------- */
   $$('.vertebras').forEach(function (v) {
