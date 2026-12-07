@@ -337,3 +337,8 @@ button.p-link{width:100%;border:0;background:none;font-family:inherit;cursor:poi
 .conf-obs{margin:0 0 14px;font-size:13.5px;color:#d9cdae}
 .conf .btn{width:100%}
 .conf .p-link{display:block;width:100%;min-height:48px;margin-top:6px}
+.juntos{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.juntos li{display:grid;gap:2px;font-size:15px;line-height:1.4}
+.juntos b{font-size:17px}
+.grupo-juntos p{margin:14px 0 0;font-size:14px}
+@media (min-width:700px){.grupo-juntos{grid-column:1/-1}}
