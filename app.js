@@ -267,6 +267,34 @@
     new IntersectionObserver(function (l) { corpoVisivel = l[0].intersectionRatio > 0.04; botao.classList.toggle('off', corpoVisivel); barraSel.classList.toggle('on', sel.length > 0 && corpoVisivel); if (!corpoVisivel && aberto) fechar(); }, { threshold: [0, 0.2] }).observe($('#corpo'));
   }
 
+  /* ---------- carrossel de vídeos: um toca por vez, pausa ao sair da tela ---------- */
+  var cards = $$('.vid'), trilho = $('#carrossel'), bolas = $('#pontos-v'), vendoVideos = false;
+  cards.forEach(function (card, i) {
+    var v = $('video', card);
+    $('.vid-play', card).addEventListener('click', function () {
+      card.classList.add('tocou'); v.controls = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () { card.classList.remove('tocou'); v.controls = false; });
+    });
+    v.addEventListener('play', function () { cards.forEach(function (o) { if (o !== card) $('video', o).pause(); }); });
+    v.addEventListener('ended', function () { card.classList.remove('tocou'); v.controls = false; v.load(); });
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ver vídeo ' + (i + 1));
+    b.setAttribute('aria-current', String(i === 0));
+    b.onclick = function () { trilho.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth' }); };
+    bolas.appendChild(b);
+  });
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (l) {
+      l.forEach(function (e) {
+        var i = cards.indexOf(e.target);
+        if (e.intersectionRatio < 0.5) $('video', e.target).pause();
+        else if (bolas.children[i]) [].forEach.call(bolas.children, function (x, n) { x.setAttribute('aria-current', String(n === i)); });
+      });
+    }, { threshold: [0, 0.5, 0.9] });
+    cards.forEach(function (c) { vio.observe(c); });
+    /* o botão flutuante não cobre os controles do vídeo */
+    new IntersectionObserver(function (l) { vendoVideos = l[0].isIntersecting; $('#wa').classList.toggle('off', vendoVideos); }, { rootMargin: '-35% 0px -35% 0px' }).observe(trilho);
+  }
+
   /* leve movimento da foto de abertura (só transform) */
   var foto = $('.hero-foto img');
   if (!calmo && foto) {
