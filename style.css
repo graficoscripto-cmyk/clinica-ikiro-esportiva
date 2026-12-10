@@ -342,3 +342,19 @@ button.p-link{width:100%;border:0;background:none;font-family:inherit;cursor:poi
 .juntos b{font-size:17px}
 .grupo-juntos p{margin:14px 0 0;font-size:14px}
 @media (min-width:700px){.grupo-juntos{grid-column:1/-1}}
+
+/* ajustes: botões do topo, regiões douradas e agendar no fim */
+.hero-txt .acoes{flex-direction:column;align-self:stretch;max-width:360px;gap:10px}
+.btn-monte{background:linear-gradient(135deg,#fdf0bd,#ecca5e 55%,#d4a62a);color:#4a3300;border-color:#f6df8e}
+.btn-desconforto{background:#000;color:var(--luz);border-color:var(--ouro)}
+@media (max-width:899px) and (max-height:700px){.hero-foto{height:38svh;min-height:230px}.sub{margin-bottom:18px}.selo{margin-bottom:12px}}
+.corpo{background:#000}
+.corpo h2,.corpo h3,.corpo .titulo>p:not(.tag),.corpo .dica,.corpo .p-txt,.corpo .sel-it b,.corpo .sel-it .ben,.corpo .ind li,.corpo .q-chip:not([aria-pressed=true]),.corpo .seg button:not([aria-pressed=true]),.sel-barra .sb-txt b,.sel-barra .sb-txt span{color:var(--luz)}
+.painel,.sel-barra,.corpo .pn-topo{background:#0a0803}
+.regioes .op span{border-color:var(--ouro);color:var(--luz);background:rgba(0,0,0,.3);padding:0 16px;font-size:15px}
+.regioes .op input:checked+span{background:linear-gradient(135deg,#f6df8e,var(--ouro));color:#171204;border-color:transparent}
+.reg-n{margin:0;font:400 20px Marcellus,Georgia,serif;color:var(--luz)}
+.reg-lado{margin:6px 0 0;font-size:14px;font-weight:800;color:var(--luz)}
+.total #total-r{width:100%;color:var(--luz);font-weight:800}
+.fim{display:flex;justify-content:center;padding:34px var(--pad) 6px;background:#17120a}
+.fim .btn{width:min(360px,100%)}

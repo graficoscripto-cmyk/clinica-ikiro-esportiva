@@ -172,7 +172,9 @@
     /* barra compacta: mostra na hora o benefício da última região tocada */
     var ult = sel[sel.length - 1];
     barraSel.classList.toggle('on', tem && corpoVisivel);
-    if (ult) { $('b', barraSel).textContent = nomeCompleto(ult) + (n > 1 ? '  +' + (n - 1) : ''); $('span', barraSel).textContent = ult.reg.txt; }
+    if (ult) { $('b', barraSel).textContent = elTit.textContent; $('span', barraSel).textContent = sel.slice().reverse().map(nomeCompleto).join(', '); }
+    $$('input[name="regiao"]').forEach(function (c) { var p = c.value.split(':'); c.checked = indice(p[0], p[1]) > -1; });
+    if (form) somar();
     if (!tem && aberto) fechar();
   }
   function alternar(v, id) {
@@ -189,7 +191,6 @@
       var c = $('#form input[value="' + s.reg.s[0] + '"]');
       if (c) { c.checked = true; if (c.name === 'outra') $('#outras').open = true; }
     });
-    $('#zona').value = sel.length === 1 ? sel[0].reg.nome : 'Corpo todo';
     somar();
     fechar();
   };
@@ -227,9 +228,18 @@
   var VOUCHER = { 2: 'Day Spa Simples', 3: 'Day Spa Premium', 4: 'Day Spa Ultra Premium' };
   /* valor agregado por item: preencha em reais para somar ao total; sem valor, aparece "a confirmar" */
   var VALOR_ITEM = { 'Pedras quentes': null, 'Velas quentes': null, 'Chá quente no final': null };
-  var form = $('#form'), zona = $('#zona'), conf = $('#conf');
-  var zonas = ['Corpo todo']; ['f', 'b'].forEach(function (v) { R[v].forEach(function (r) { if (zonas.indexOf(r.nome) < 0) zonas.push(r.nome); }); });
-  zonas.forEach(function (z) { var o = document.createElement('option'); o.textContent = z; zona.appendChild(o); });
+  var form = $('#form'), conf = $('#conf');
+  /* regiões do formulário: a mesma seleção do mapa do corpo */
+  ['f', 'b'].forEach(function (v) {
+    R[v].forEach(function (r) {
+      var l = document.createElement('label'), c = document.createElement('input'), s = document.createElement('span');
+      c.type = 'checkbox'; c.name = 'regiao'; c.value = v + ':' + r.id; c.autocomplete = 'off'; c.checked = indice(v, r.id) > -1;
+      c.setAttribute('aria-label', r.nome + (v === 'b' ? ' (costas)' : ''));
+      c.addEventListener('change', function () { alternar(v, r.id); });
+      s.textContent = r.nome; l.appendChild(c); l.appendChild(s); $('#reg-' + v).appendChild(l);
+    });
+  });
+  function contagem() { var n = sel.length; return n === 0 ? 'Nenhuma região escolhida' : n === 1 ? '1 região escolhida' : n + ' regiões escolhidas'; }
   var d = new Date(); $('#data').min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   function marcados(nome) { return $$('input[name="' + nome + '"]:checked', form).map(function (i) { return i.value; }); }
   function combo() {
@@ -246,6 +256,7 @@
   function somar() {
     var c = combo();
     $('#total-n').textContent = c.qtd; $('#total-v').textContent = c.total;
+    $('#total-r').textContent = $('#reg-n').textContent = contagem();
     $$('#precos li').forEach(function (li) { li.classList.toggle('on', +li.getAttribute('data-n') === c.n); });
     $$('.marcar', form).forEach(function (b) {
       var todos = $$('input', b.parentNode).every(function (i) { return i.checked; });
@@ -268,7 +279,7 @@
       ['Técnicas', c.tec.length ? c.tec.join(', ') : 'Quero uma indicação'],
       c.outros.length ? ['Também quero', c.outros.join(', ')] : null,
       c.voucher ? ['Voucher presente', VOUCHER[c.n] || 'personalizado'] : null,
-      ['Região em foco', f.get('zona')], ['Quem vem', quem], ['Período', f.get('per')],
+      sel.length ? ['Regiões (' + sel.length + ')', sel.map(nomeCompleto).join(', ')] : ['Região em foco', 'Corpo todo'], ['Quem vem', quem], ['Período', f.get('per')],
       dt ? ['Data', dt.split('-').reverse().join('/')] : null
     ].filter(Boolean);
     var total = c.total === 'Escolha acima' ? 'Valor a confirmar' : c.total;
@@ -282,6 +293,8 @@
   });
   $('#conf-ok').addEventListener('click', function () { conf.close(); location.href = wa(mensagemSessao); });
   $('#conf-volta').addEventListener('click', function () { conf.close(); });
+  /* Agendar no fim da página: abre o resumo do combo antes do WhatsApp */
+  $('#agendar-fim').addEventListener('click', function () { if (form.requestSubmit) form.requestSubmit(); else $('#form [type=submit]').click(); });
   /* o botão flutuante não cobre o total nem o botão do formulário */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { $('#wa').classList.toggle('off', l[0].isIntersecting); }, { rootMargin: '-30% 0px -10% 0px' }).observe(form);
 

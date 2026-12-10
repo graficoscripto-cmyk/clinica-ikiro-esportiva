@@ -18,7 +18,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/marcellus.woff2" crossorigin>
 <link rel="preload" as="image" href="img/fachada.webp?v=2">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div class="progresso" id="progresso" aria-hidden="true"></div>
@@ -26,7 +26,6 @@
 <header class="topo" id="topo-barra">
   <a class="brand" href="#topo" aria-label="Clínica IKIRO, início"><img src="img/logo.svg" alt="IKIRO" width="46" height="46"></a>
   <nav aria-label="Seções"><a href="#corpo">Onde dói</a><a href="#espaco">O espaço</a><a href="#onde">Onde fica</a></nav>
-  <a class="btn btn-mini" href="#monte">Agendar</a>
 </header>
 
 <main id="topo">
@@ -40,8 +39,8 @@
     <h1>Cuide do corpo que te move</h1>
     <p class="sub">Massoterapia e terapias manuais na Vila Norma.</p>
     <div class="acoes">
-      <a class="btn btn-ouro" href="#corpo">Onde sinto desconforto</a>
-      <a class="btn btn-linha" href="#monte">Monte sua sessão</a>
+      <a class="btn btn-monte" href="#monte">Monte sua sessão</a>
+      <a class="btn btn-desconforto" href="#corpo">Onde sinto desconforto</a>
     </div>
   </div>
 </section>
@@ -195,11 +194,11 @@
       <fieldset class="pilar"><legend>Experiência</legend><p class="pilar-s">Valor confirmado pela equipe</p><div class="op"><label><input type="checkbox" name="extra" value="Pedras quentes"><span>Pedras quentes</span></label><label><input type="checkbox" name="extra" value="Velas quentes"><span>Velas quentes</span></label><label><input type="checkbox" name="extra" value="Chá quente no final"><span>Chá quente no final</span></label></div></fieldset>
       <details class="outras" id="outras"><summary>Outras técnicas</summary><p class="pilar-s">Valor confirmado pela equipe</p><div class="op"><label><input type="checkbox" name="outra" value="Massagem desportiva"><span>Massagem desportiva</span></label><label><input type="checkbox" name="outra" value="Massagem terapêutica"><span>Massagem terapêutica</span></label><label><input type="checkbox" name="outra" value="Shiatsu"><span>Shiatsu</span></label><label><input type="checkbox" name="outra" value="Reflexologia"><span>Reflexologia</span></label><label><input type="checkbox" name="outra" value="Infravermelho"><span>Infravermelho</span></label><label><input type="checkbox" name="outra" value="Head spa premium"><span>Head spa premium</span></label><label><input type="checkbox" name="outra" value="Bota de compressão"><span>Bota de compressão</span></label></div></details>
       <div class="op"><label><input type="checkbox" name="voucher" value="1"><span>É um presente (voucher)</span></label></div>
-      <label><span class="rot">Região em foco</span><select name="zona" id="zona"></select></label>
+      <fieldset class="regioes"><legend>Região em foco</legend><p class="reg-n" id="reg-n" aria-live="polite">Nenhuma região escolhida</p><p class="reg-lado">Frente</p><div class="op" id="reg-f"></div><p class="reg-lado">Costas</p><div class="op" id="reg-b"></div></fieldset>
       <fieldset><legend>Quem vem?</legend><div class="op"><label><input type="radio" name="quem" value="Só eu" checked><span>Só eu</span></label><label><input type="radio" name="quem" value="Casal"><span>Casal</span></label><label><input type="radio" name="quem" value="Mãe e filho"><span>Mãe e filho</span></label><label><input type="radio" name="quem" value="Pai e filho"><span>Pai e filho</span></label><label><input type="radio" name="quem" value="Família"><span>Família</span></label><label><input type="radio" name="quem" value="Dupla de amigos"><span>Dupla</span></label></div></fieldset>
       <fieldset><legend>Período</legend><div class="op"><label><input type="radio" name="per" value="Manhã (07h às 12h)"><span>Manhã (07h às 12h)</span></label><label><input type="radio" name="per" value="Tarde (13h às 17h)" checked><span>Tarde (13h às 17h)</span></label><label><input type="radio" name="per" value="Noite (17h às 23h)"><span>Noite (17h às 23h)</span></label></div></fieldset>
       <label><span class="rot">Data desejada (opcional)</span><input type="date" name="data" id="data"></label>
-      <div class="total" aria-live="polite"><span id="total-n">Nenhuma técnica escolhida</span><b id="total-v">Escolha acima</b></div>
+      <div class="total" aria-live="polite"><span id="total-n">Nenhuma técnica escolhida</span><b id="total-v">Escolha acima</b><span id="total-r">Nenhuma região escolhida</span></div>
       <button class="btn btn-ouro" type="submit">Revisar e enviar</button>
     </form>
   </div>
@@ -227,6 +226,8 @@
     </div>
   </div>
 </section>
+
+<div class="fim"><button type="button" class="btn btn-monte" id="agendar-fim">Agendar</button></div>
 </main>
 
 <dialog class="conf" id="conf" aria-labelledby="conf-t"><h3 id="conf-t">Confira antes de enviar</h3><ul id="conf-l"></ul><p class="conf-total" id="conf-v"></p><p class="conf-obs" id="conf-o"></p><button type="button" class="btn btn-ouro" id="conf-ok">Confirmar e abrir o WhatsApp</button><button type="button" class="p-link" id="conf-volta">Voltar e ajustar</button></dialog>
@@ -237,6 +238,6 @@
 </footer>
 
 <a class="wa" id="wa" href="https://wa.me/5511975750186?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2z"/></svg></a>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
